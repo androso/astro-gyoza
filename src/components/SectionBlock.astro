@@ -1,12 +1,13 @@
 ---
 interface Props {
   title: string
+  headingLevel?: 'h2' | 'h3' | 'div'
 }
 
-const { title } = Astro.props
+const { title, headingLevel: Heading = 'h2' } = Astro.props
 ---
 
 <section>
-  <div class="mb-8 font-bold uppercase tracking-widest text-accent">{title}</div>
+  <Heading class="mb-8 font-bold uppercase tracking-widest text-accent">{title}</Heading>
   <slot />
 </section>

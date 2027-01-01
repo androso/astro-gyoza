@@ -6,6 +6,7 @@ import SectionBlock from '@/components/SectionBlock.astro'
 import { PostToc } from '@/components/post/PostToc'
 import MarkdownWrapper from '@/components/MarkdownWrapper.astro'
 import { ReadingProgress } from '@/components/post/ReadingProgress'
+import { getSiteJsonLd } from '@/utils/seo'
 
 const md = await getEntry('spec', 'about')
 
@@ -15,6 +16,7 @@ const { headings, Content } = await md.render()
 <MarkdownLayout
   title={md.data.title}
   description={md.data.description}
+  jsonLd={getSiteJsonLd(Astro.site!)}
   mdTitle={md.data.title}
   mdDescription={md.data.description}
   mdSlug={md.slug}

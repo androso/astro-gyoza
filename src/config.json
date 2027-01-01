@@ -1,6 +1,6 @@
 {
   "site": {
-    "url": "https://anibalandrade.com",
+    "url": "https://www.anibalandrade.com",
     "title": "anibal andrade",
     "description": "This is a blog theme developed using Astro and React.",
     "keywords": "Gyoza,blog,Astro,theme,lxchapu,博客主题",
@@ -92,31 +92,30 @@
     },
     {
       "name": "Blog",
-      "link": "/blog",
+      "link": "/blog/",
       "icon": "icon-edit"
     },
     {
       "name": "Projects",
-      "link": "/projects",
+      "link": "/projects/",
       "icon": "icon-flask"
     },
     {
       "name": "Books",
-      "link": "/books",
+      "link": "/books/",
       "icon": "icon-archive"
     },
     {
       "name": "About",
-      "link": "/about",
+      "link": "/about/",
       "icon": "icon-ghost"
     },
     {
       "name": "Ai",
-      "link": "/ai"
+      "link": "/ai/"
     }
   ],
   "posts": {
-    "perPage": 10,
     "homepageTimelineLimit": 6
   },
   "footer": {

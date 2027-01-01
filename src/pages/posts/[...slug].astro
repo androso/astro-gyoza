@@ -13,6 +13,7 @@ import { Outdate } from '@/components/post/Outdate'
 import PostNav from '@/components/post/PostNav.astro'
 import { Comment } from '@/components/Comment'
 import { ActionAside } from '@/components/post/ActionAside'
+import { getCanonicalUrl, getSiteEntities, getSocialImageUrl } from '@/utils/seo'
 
 export const getStaticPaths = (async () => {
   const sortedPosts = await getSortedPosts()
@@ -49,12 +50,32 @@ function concat(str1: string, str2: string, sep = ' / ') {
 }
 
 const lastMod = current.data.lastMod || current.data.date
+const origin = Astro.site!
+const { person, website } = getSiteEntities(origin)
+const canonicalUrl = getCanonicalUrl(Astro.url.pathname, origin).href
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: current.data.title,
+  description: current.data.summary,
+  url: canonicalUrl,
+  mainEntityOfPage: canonicalUrl,
+  datePublished: current.data.date.toISOString(),
+  dateModified: current.data.lastMod?.toISOString(),
+  image: getSocialImageUrl(origin, current.data.cover).href,
+  author: person,
+  isPartOf: { '@id': website['@id'] },
+}
 ---
 
 <MarkdownLayout
   title={current.data.title}
   description={current.data.summary}
   image={current.data.cover}
+  type="article"
+  publishedTime={current.data.date}
+  modifiedTime={current.data.lastMod}
+  jsonLd={jsonLd}
   mdTitle={current.data.title}
   mdDescription={mdDescription}
   mdSlug={mdSlug}

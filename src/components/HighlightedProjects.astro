@@ -54,24 +54,28 @@ const displayedProjects = projects
 								Read More
 								<i class="ml-2 iconfont icon-arrow-right" />
 							</a> */}
-							<a 
-								href={project.data.demo || "#"} 
-								target="_blank" 
-								rel="noopener noreferrer external"
-								class="inline-flex items-center px-4 py-2 border border-accent text-accent hover:bg-accent hover:text-white dark:hover:text-black rounded-md transition-colors text-sm font-medium"
-							>
-								Demo
-								<i class="ml-2 iconfont icon-external-link" />
-							</a>
-							<a 
-								href={project.data.github || "#"} 
-								target="_blank" 
-								rel="noopener noreferrer external"
-								class="inline-flex items-center px-4 py-2 border border-accent text-accent hover:bg-accent hover:text-white dark:hover:text-black rounded-md transition-colors text-sm font-medium"
-							>
-								Github
-								<i class="ml-2 iconfont icon-external-link" />
-							</a>
+							{project.data.demo && (
+								<a
+									href={project.data.demo}
+									target="_blank"
+									rel="noopener noreferrer external"
+									class="inline-flex items-center px-4 py-2 border border-accent text-accent hover:bg-accent hover:text-white dark:hover:text-black rounded-md transition-colors text-sm font-medium"
+								>
+									Demo
+									<i class="ml-2 iconfont icon-external-link" />
+								</a>
+							)}
+							{project.data.github && (
+								<a
+									href={project.data.github}
+									target="_blank"
+									rel="noopener noreferrer external"
+									class="inline-flex items-center px-4 py-2 border border-accent text-accent hover:bg-accent hover:text-white dark:hover:text-black rounded-md transition-colors text-sm font-medium"
+								>
+									Github
+									<i class="ml-2 iconfont icon-external-link" />
+								</a>
+							)}
 							{/* <a 
 								href={project.data.link} 
 								target="_blank" 
