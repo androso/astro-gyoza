@@ -5,10 +5,10 @@ import { rehypeCodeHighlight } from './src/plugins/rehypeCodeHighlight'
 import { rehypeImage } from './src/plugins/rehypeImage'
 import { rehypeLink } from './src/plugins/rehypeLink'
 import { rehypeHeading } from './src/plugins/rehypeHeading'
-import tailwind from '@astrojs/tailwind'
+import tailwindcss from '@tailwindcss/vite'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
-import { rehypeHeadingIds } from '@astrojs/markdown-remark'
+import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import { site } from './src/config.json'
 
 let hasPublicTags = false
@@ -17,7 +17,6 @@ let hasPublicTags = false
 export default defineConfig({
   site: site.url,
   integrations: [
-    tailwind(),
     react(),
     {
       name: 'public-tag-routes',
@@ -34,21 +33,26 @@ export default defineConfig({
       },
     }),
   ],
+  vite: {
+    plugins: [tailwindcss()],
+  },
   server: {
     port: 24678
   },
   markdown: {
     syntaxHighlight: false,
-    smartypants: false,
-    remarkPlugins: [remarkReadingTime],
-    rehypePlugins: [
-      rehypeHeadingIds,
-      rehypeLink,
-      rehypeImage,
-      rehypeHeading,
-      rehypeCodeBlock,
-      rehypeCodeHighlight,
-    ],
-    remarkRehype: { footnoteLabel: 'Reference', footnoteBackLabel: 'Back to Content' },
+    processor: unified({
+      smartypants: false,
+      remarkPlugins: [remarkReadingTime],
+      rehypePlugins: [
+        rehypeHeadingIds,
+        rehypeLink,
+        rehypeImage,
+        rehypeHeading,
+        rehypeCodeBlock,
+        rehypeCodeHighlight,
+      ],
+      remarkRehype: { footnoteLabel: 'Reference', footnoteBackLabel: 'Back to Content' },
+    }),
   },
 })

@@ -1,11 +1,13 @@
-import { z, defineCollection } from 'astro:content'
+import { defineCollection } from 'astro:content'
+import { glob } from 'astro/loaders'
+import { z } from 'astro/zod'
 
 const postsCollection = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/posts', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
-    date: z.date(),
-    lastMod: z.date().optional(),
+    date: z.coerce.date(),
+    lastMod: z.coerce.date().optional(),
     summary: z.string().optional(),
     cover: z.string().optional(),
     category: z.string().optional(),
@@ -17,25 +19,25 @@ const postsCollection = defineCollection({
 })
 
 const projectsCollection = defineCollection({
-  type: 'data',
+  loader: glob({ base: './src/content/projects', pattern: '**/*.{yaml,yml}' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     video: z.string().optional(),
-    link: z.string().url(),
-    demo: z.string().url().optional(),
-    github: z.string().url().optional(),
+    link: z.url(),
+    demo: z.url().optional(),
+    github: z.url().optional(),
     highlighted: z.boolean().default(false),
-    dateAdded: z.date(),
+    dateAdded: z.coerce.date(),
   }).refine(data => data.image || data.video, {
     message: "Either image or video must be provided",
   }),
 })
 
 const specCollection = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/spec', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -43,12 +45,12 @@ const specCollection = defineCollection({
 })
 
 const friendsCollection = defineCollection({
-  type: 'data',
+  loader: glob({ base: './src/content/friends', pattern: '**/*.{yaml,yml}' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
     avatar: z.string(),
-    link: z.string().url(),
+    link: z.url(),
   }),
 })
 

@@ -2,7 +2,7 @@
 import CommonHead from '@/components/CommonHead.astro'
 import AccentColorInjector from '@/components/AccentColorInjector.astro'
 import ThemeLoader from '@/components/ThemeLoader.astro'
-import { ViewTransitions } from 'astro:transitions'
+import { ClientRouter } from 'astro:transitions'
 import { site } from '@/config.json'
 import type { SeoProps } from '@/utils/seo'
 import '@/styles/global.css'
@@ -14,7 +14,7 @@ type Props = SeoProps
 <html lang={site.lang} transition:animate="none">
   <head>
     <CommonHead {...Astro.props} />
-    <ViewTransitions />
+    <ClientRouter />
     <ThemeLoader />
     <AccentColorInjector />
     <script>
