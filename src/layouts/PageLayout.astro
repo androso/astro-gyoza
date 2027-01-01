@@ -3,6 +3,7 @@ import Layout from './Layout.astro'
 import { Header } from '@/components/header/Header'
 import Footer from '@/components/footer/Footer.astro'
 import { SearchPanel } from '@/components/SearchPanel'
+import { isSearchConfigured } from '@/store/searchPanel'
 import { Provider } from '@/components/provider/Provider'
 import type { SeoProps } from '@/utils/seo'
 
@@ -16,5 +17,5 @@ type Props = SeoProps
   <main class="relative z-1 pt-16 min-h-main bg-base"><slot /></main>
   <Footer />
 
-  <SearchPanel client:only="react" />
+  {isSearchConfigured && <SearchPanel client:only="react" />}
 </Layout>

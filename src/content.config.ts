@@ -20,12 +20,13 @@ const postsCollection = defineCollection({
 
 const projectsCollection = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.{yaml,yml}' }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     title: z.string(),
     description: z.string(),
-    image: z.string().optional(),
+    image: image().optional(),
     imageAlt: z.string().optional(),
     video: z.string().optional(),
+    poster: z.string().optional(),
     link: z.url(),
     demo: z.url().optional(),
     github: z.url().optional(),
@@ -33,6 +34,9 @@ const projectsCollection = defineCollection({
     dateAdded: z.coerce.date(),
   }).refine(data => data.image || data.video, {
     message: "Either image or video must be provided",
+  }).refine(data => !data.video || data.poster, {
+    message: "Video previews must include a poster",
+    path: ['poster'],
   }),
 })
 

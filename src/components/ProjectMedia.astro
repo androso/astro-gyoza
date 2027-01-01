@@ -1,0 +1,96 @@
+---
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+interface Props {
+  project: CollectionEntry<'projects'>['data']
+  sizes: string
+  href?: string
+  priority?: boolean
+}
+
+const { project, sizes, href, priority = false } = Astro.props
+const { image, imageAlt, poster, title, video } = project
+const Preview = href ? 'a' : 'div'
+const mediaClass = 'size-full object-cover transition-transform group-hover:scale-110'
+const widths = image && Array.from(new Set([320, 480, 640, 800, 1024].map(width => Math.min(width, image.width))))
+---
+
+<div class="relative">
+  <Preview href={href} target={href && '_blank'} rel={href && 'noopener noreferrer external'} class="block aspect-video overflow-hidden">
+    {video ? (
+      <video
+        class={mediaClass}
+        data-project-video={video}
+        aria-label={`${title} video preview`}
+        poster={poster}
+        preload="none"
+        muted
+        loop
+        playsinline
+      >
+        Your browser does not support the video tag.
+      </video>
+    ) : image && (
+      <Image
+        class={mediaClass}
+        src={image}
+        alt={imageAlt ?? title}
+        width={Math.min(640, image.width)}
+        widths={widths}
+        sizes={sizes}
+        format="webp"
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : undefined}
+      />
+    )}
+  </Preview>
+  {video && (
+    <project-video-controls class="absolute bottom-2 right-2">
+      <p role="status" class="rounded bg-black/80 px-2 text-xs text-white empty:hidden"></p>
+      <button type="button" hidden class="rounded bg-black/80 px-2 py-1 text-xs text-white">
+        <span data-video-action>Play preview</span>
+        <span class="sr-only"> of {title}</span>
+      </button>
+    </project-video-controls>
+  )}
+</div>
+
+<script>
+  class ProjectVideoControls extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button')
+      if (!button) return
+
+      button.hidden = false
+      button.onclick = async () => {
+        const video = this.parentElement?.querySelector<HTMLVideoElement>('video[data-project-video]')
+        const action = this.querySelector('[data-video-action]')
+        const status = this.querySelector('[role="status"]')
+        const src = video?.dataset.projectVideo
+        if (!video || !action || !status || !src) return
+
+        video.onplay = () => { action.textContent = 'Pause preview' }
+        video.onpause = () => { action.textContent = 'Play preview' }
+        if (!video.paused) {
+          video.pause()
+          return
+        }
+
+        status.textContent = ''
+        if (!video.hasAttribute('src')) video.src = src
+        try {
+          await video.play()
+        } catch {
+          if (video.error) {
+            video.removeAttribute('src')
+            video.load()
+          }
+          status.textContent = 'Video preview could not play.'
+        }
+      }
+    }
+  }
+
+  customElements.define('project-video-controls', ProjectVideoControls)
+</script>

@@ -3,7 +3,7 @@ description: A web app I made for my little brother that would help him learn ho
 link: https://writing-practice.replit.app
 github: https://github.com/androso/WritingPracticePro
 demo: https://writing-practice.replit.app
-image: /writing.jpg
+image: ../../assets/projects/writing.jpg
 imageAlt: Spanish spelling exercise with a picture of Mercury and a button to reveal a letter
 highlighted: false
 dateAdded: 2025-06-23
