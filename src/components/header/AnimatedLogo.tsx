@@ -27,6 +27,8 @@ function Logo() {
       <img
         className="size-[40px] select-none object-cover rounded-2xl"
         src={site.logo}
+        width={40}
+        height={40}
         alt="Site owner avatar"
       />
     </a>

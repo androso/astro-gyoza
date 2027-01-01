@@ -1,6 +1,6 @@
 title: tetris game
 description: a fun web game written in react based on the famous tetris game
-image: /tetris.png
+image: ../../assets/projects/tetris.png
 imageAlt: Tetris game-over screen with stacked blocks and a Play Again button
 link: https://github.com/androso/Tetris
 github: https://github.com/androso/Tetris

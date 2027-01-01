@@ -1,6 +1,6 @@
 title: Read Later
 description: A modern bookmark manager, built with mongodb and next.js
-image: /read-later.png
+image: ../../assets/projects/read-later.png
 imageAlt: Read Later bookmark cards with search and filters for read and unread links
 link: https://github.com/androso/read-later
 github: https://github.com/androso/read-later

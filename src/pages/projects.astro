@@ -21,6 +21,6 @@ if (!md) throw new Error('Missing projects page content')
       </h1>
       <p>{md.data.description}</p>
     </header>
-    <ProjectList projects={projects} />
+    <ProjectList projects={projects} prioritizeFirst />
   </div>
 </PageLayout>

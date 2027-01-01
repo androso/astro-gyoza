@@ -1,13 +1,18 @@
 ---
 import type { CollectionEntry } from 'astro:content'
+import ProjectMedia from './ProjectMedia.astro'
 
 interface Props {
 	projects: CollectionEntry<'projects'>[]
 	columns?: 2 | 3 // Optional parameter to control number of columns
 	maxItems?: number // Optional parameter to limit number of projects shown
+	prioritizeFirst?: boolean
 }
 
-const { projects, columns = 2, maxItems } = Astro.props
+const { projects, columns = 2, maxItems, prioritizeFirst = false } = Astro.props
+const sizes = columns === 3
+	? '(min-width: 1100px) 324px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 768px) calc(50vw - 48px), (min-width: 640px) calc(50vw - 24px), calc(100vw - 32px)'
+	: '(min-width: 800px) 368px, (min-width: 768px) calc(50vw - 32px), (min-width: 640px) calc(50vw - 24px), calc(100vw - 32px)'
 
 // Sort projects by dateAdded in descending order
 const sortedProjects = projects.sort((a, b) => b.data.dateAdded.getTime() - a.data.dateAdded.getTime())
@@ -20,39 +25,15 @@ const hasMoreProjects = maxItems && projects.length > maxItems
 <ul class={`grid grid-cols-1 sm:grid-cols-2 ${columns === 3 ? 'lg:grid-cols-3' : ''} gap-4 md:gap-8`}>
 	{
 		displayedProjects != null &&
-			displayedProjects.map((project) => (
+			displayedProjects.map((project, index) => (
 				<li>
 					<div class="rounded-lg bg-accent/10 overflow-hidden group">
-						<a 
-							href={project.data.demo || project.data.github} 
-							target="_blank" 
-							rel="noopener noreferrer external"
-							class="block"
-						>
-							<div class="aspect-video overflow-hidden cursor-pointer">
-								{project.data.video ? (
-									<video
-										class="size-full object-cover transition-transform group-hover:scale-110"
-										src={project.data.video}
-										muted
-										loop
-										autoplay
-										playsinline
-										onmouseenter="this.play()"
-										onmouseleave="this.pause()"
-									>
-										Your browser does not support the video tag.
-									</video>
-								) : (
-									<img
-										class="size-full object-cover transition-transform group-hover:scale-110"
-										src={project.data.image}
-										alt={project.data.imageAlt ?? project.data.title}
-										loading="lazy"
-									/>
-								)}
-							</div>
-						</a>
+						<ProjectMedia
+							project={project.data}
+							href={project.data.demo || project.data.github}
+							sizes={sizes}
+							priority={prioritizeFirst && index === 0}
+						/>
 						<div class="p-4 space-y-4">
 							<div class="group-hover:text-accent">
 								<a 

@@ -1,6 +1,6 @@
 title: Memri photobook 
 description: Studio Ghibli-inspired photo album web application with an enchanting design and essential photo management features.
-image: /memri.png
+image: ../../assets/projects/memri.png
 imageAlt: Memri photo album showing a gallery of illustrated date memories
 link: https://github.com/androso/memri-book
 github: https://github.com/androso/memri

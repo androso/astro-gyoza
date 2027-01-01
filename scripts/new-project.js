@@ -40,8 +40,17 @@ const mediaType = await select({
 });
 
 const mediaPath = await input({
-  message: `请输入${mediaType === 'image' ? '预览图片' : '预览视频'}地址`,
+  message: mediaType === "image"
+    ? "请输入预览图片相对路径（例如 ../../assets/projects/example.png）"
+    : "请输入预览视频地址",
 });
+
+const poster = mediaType === "video"
+  ? await input({
+      message: "请输入视频封面地址（例如 /example-poster.webp）",
+      required: true,
+    })
+  : undefined;
 
 const highlighted = await select({
   message: "是否设为精选项目?",
@@ -55,7 +64,7 @@ let content = `title: ${title}
 description: ${description}
 link: ${link}
 ${mediaType}: ${mediaPath}
-highlighted: ${highlighted}
+${poster ? `poster: ${poster}\n` : ""}highlighted: ${highlighted}
 dateAdded: ${new Date().toISOString().slice(0, 10)}
 `;
 

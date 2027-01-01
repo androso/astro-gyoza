@@ -1,9 +1,27 @@
 ---
-import { hero, author } from '@/config.json'
+import { Image, getImage } from 'astro:assets'
+import portrait from '@/assets/me-compressed.jpg'
+import { hero } from '@/config.json'
 import { SocialList } from './SocialList'
 import Highlight from '@/components/Highlight.astro'
+
+const portraitWidths = [200, 300, 400, 600]
+const desktopPortrait = await getImage({
+  src: portrait,
+  width: 300,
+  widths: portraitWidths,
+  format: 'webp',
+})
 ---
 
+<link
+  rel="preload"
+  as="image"
+  media="(min-width: 1024px)"
+  imagesrcset={desktopPortrait.srcSet.attribute}
+  imagesizes="300px"
+  fetchpriority="high"
+/>
 <div class="lg:-mt-16 lg:h-dvh lg:min-h-[720px] max-w-[1300px] mx-auto">
   <div
     class="relative h-full px-4 flex flex-col lg:flex-row items-center justify-center lg:justify-around"
@@ -19,18 +37,16 @@ import Highlight from '@/components/Highlight.astro'
       <div
         class="size-[200px] lg:size-[300px] rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 relative"
       >
-        <!-- Loading spinner -->
-        <div id="avatar-loader" class="absolute inset-0 flex items-center justify-center">
-          <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-zinc-400 dark:border-zinc-500"></div>
-        </div>
-        <img 
+        <Image
           id="avatar-img"
-          class="size-full opacity-0 transition-opacity duration-300" 
-          src={author.avatar} 
+          class="size-full"
+          src={portrait}
           alt="Anibal Andrade"
-          loading="lazy"
-          onload="document.getElementById('avatar-loader').style.display='none'; this.style.opacity='1';"
-          onerror="document.getElementById('avatar-loader').style.display='none'; this.style.opacity='1';"
+          width={300}
+          widths={portraitWidths}
+          sizes="(min-width: 1024px) 300px, 200px"
+          format="webp"
+          loading="eager"
         />
       </div>
     </div>

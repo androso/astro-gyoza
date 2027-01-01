@@ -4,6 +4,7 @@ import HeadGadient from '@/components/HeadGadient.astro'
 import Footer from '@/components/footer/Footer.astro'
 import { Header } from '@/components/header/Header'
 import { SearchPanel } from '@/components/SearchPanel'
+import { isSearchConfigured } from '@/store/searchPanel'
 import { BackToTopFAB } from '@/components/BackToTopFAB'
 import { Provider } from '@/components/provider/Provider'
 import type { SeoProps } from '@/utils/seo'
@@ -36,5 +37,5 @@ const { mdTitle, mdDescription, mdSlug, ...seo } = Astro.props
   <Footer />
 
   <BackToTopFAB client:only="react" />
-  <SearchPanel client:only="react" />
+  {isSearchConfigured && <SearchPanel client:only="react" />}
 </Layout>
