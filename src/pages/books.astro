@@ -3,7 +3,10 @@ import PageLayout from '@/layouts/PageLayout.astro'
 import Highlight from '@/components/Highlight.astro'
 ---
 
-<PageLayout title="Books">
+<PageLayout
+	title="Books"
+	description="Anibal Andrade's reading list spans technology biographies, the early years of SpaceX, and books on habits and responsibility."
+>
 	<div class="max-w-[800px] mx-auto px-4 py-16">
 		<header class="space-y-4 mb-8">
 			<h1 class="text-4xl font-bold">
@@ -19,12 +22,14 @@ import Highlight from '@/components/Highlight.astro'
 				>
 					Steve Jobs -- Walter Isaacson
 				</a>
+				<p>A biography that traces how Jobs's approach to design and product decisions shaped Apple.</p>
 			</li>
 			<li>
 				<a
 					href="https://www.thriftbooks.com/w/elon-musk_walter-isaacson/38328147/?resultid=5ec6680d-5084-48d4-a963-507716ec103c#edition=66268401&idiq=62883079"
 					>Elon Musk -- Walter Isaacson</a
 				>
+				<p>A biography of Musk that follows the decisions behind Tesla and SpaceX.</p>
 			</li>
 
 			<li>
@@ -32,6 +37,7 @@ import Highlight from '@/components/Highlight.astro'
 					href="https://www.thriftbooks.com/w/liftoff_eric-berger/26607131/?resultid=afa7352c-5478-4662-ba79-3af89e1fbb0b#edition=33293364&idiq=46116370"
 					>Liftoff -- Eric Berger</a
 				>
+				<p>The story of SpaceX's early years, told through the team's attempts to get Falcon 1 into orbit.</p>
 			</li>
 			<li>
 				<a
@@ -39,6 +45,7 @@ import Highlight from '@/components/Highlight.astro'
 				>
 					12 Rules For Life -- Jordan B. Peterson</a
 				>
+				<p>Twelve essays on responsibility, habits, and making sense of uncertainty.</p>
 			</li>
 		</ul>
 	</div>

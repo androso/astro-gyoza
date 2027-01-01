@@ -27,13 +27,16 @@ interface Props {
 }
 
 const { category } = Astro.props
+const description = category.slug === 'life'
+  ? "Anibal Andrade's essays on life and work, starting with his plan to build a software engineering career before graduation."
+  : `Essays by Anibal Andrade in the ${category.name} category.`
 
 const oldestPosts = await getOldestPosts().then((posts) => {
   return posts.filter((post) => post.data.category && slugify(post.data.category) === category.slug)
 })
 ---
 
-<PageLayout title={`${category.name} essays`}>
+<PageLayout title={`${category.name} essays`} description={description}>
   <div class="max-w-[800px] mx-auto px-4 py-16">
     <header class="space-y-4 mb-8">
       <h1 class="text-4xl font-bold">

@@ -1,9 +1,8 @@
 {
   "site": {
     "url": "https://www.anibalandrade.com",
-    "title": "anibal andrade",
-    "description": "This is a blog theme developed using Astro and React.",
-    "keywords": "Gyoza,blog,Astro,theme,lxchapu,博客主题",
+    "title": "Anibal Andrade",
+    "description": "I'm Anibal Andrade, a software engineer. Explore my software projects, essays on life and relationships, and the books I recommend.",
     "lang": "en",
     "favicon": "/ico_avatar.ico",
     "appleTouchIcon": "/apple-touch-icon.png",
