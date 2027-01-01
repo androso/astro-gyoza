@@ -1,5 +1,5 @@
 .prose :not(pre) > code {
-  @apply px-2 py-1 rounded bg-zinc-100 dark:bg-zinc-800 text-sm;
+  @apply px-2 py-1 rounded-sm bg-zinc-100 dark:bg-zinc-800 text-sm;
 }
 
 .prose :not(pre) > code::before,

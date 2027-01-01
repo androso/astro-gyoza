@@ -1,7 +1,7 @@
 import { menus } from '@/config.json'
 import { createContext, useContext, useState, forwardRef } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, stagger, type Variants } from 'framer-motion'
 import clsx from 'clsx'
 
 const contentVariants = {
@@ -15,13 +15,12 @@ const contentVariants = {
   visible: {
     x: 0,
     transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.1,
+      delayChildren: stagger(0.1, { startDelay: 0.1 }),
       duration: 0.2,
       ease: 'easeOut',
     },
   },
-}
+} satisfies Variants
 
 const menuItemVariants = {
   hidden: {
@@ -89,7 +88,7 @@ const TriggerButton = forwardRef<HTMLButtonElement>((props, ref) => {
   return (
     <button
       ref={ref}
-      className="size-9 rounded-full shadow-lg shadow-zinc-800/5 border border-zinc-200 dark:border-zinc-700 bg-white/50 dark:bg-zinc-800/50 backdrop-blur"
+      className="size-9 rounded-full shadow-lg shadow-zinc-800/5 border border-zinc-200 dark:border-zinc-700 bg-white/50 dark:bg-zinc-800/50 backdrop-blur-sm"
       type="button"
       aria-label="Open menu"
       {...props}

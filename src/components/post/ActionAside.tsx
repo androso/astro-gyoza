@@ -117,7 +117,7 @@ function ShareButton() {
                     <ul className="flex flex-col gap-2">
                       {shareList.map((item) => (
                       <li
-                        className="px-2 py-1 flex gap-2 text-base cursor-pointer rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
+                        className="px-2 py-1 flex gap-2 text-base text-base-content cursor-pointer rounded-md hover:bg-gray-100 dark:hover:bg-gray-800"
                         key={item.name}
                         onClick={() => item.onClick({ url, text })}
                         role="button"

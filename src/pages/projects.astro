@@ -10,6 +10,7 @@ const allProjects = await getCollection('projects')
 const projects = allProjects.sort((a, b) => b.data.dateAdded.getTime() - a.data.dateAdded.getTime())
 
 const md = await getEntry('spec', 'projects')
+if (!md) throw new Error('Missing projects page content')
 ---
 
 <PageLayout title={md.data.title} description={md.data.description}>

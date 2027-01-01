@@ -10,21 +10,21 @@ const copyDate = sinceYear === thisYear ? thisYear : `${sinceYear} - ${thisYear}
 ---
 
 <footer
-  class="relative z-1 py-8 px-4 md:px-8 border-t border-zinc-200 dark:border-zinc-700 text-base/80 text-sm"
+  class="relative z-1 py-8 px-4 md:px-8 border-t border-zinc-200 dark:border-zinc-700 text-base-content/80 text-sm"
 >
   <div class="text-center space-y-2">
     <div>
-      Powered by
+      Powered by{' '}
       <Link href="https://astro.build/">Astro</Link>
     </div>
     <div class="space-x-1">
-      <span>&copy;{copyDate} <Link href="/">{author.name}</Link>.</span>
+      <span>&copy;{copyDate} <Link href="/">{author.name}</Link>.</span>{' '}
       <Link href="/rss.xml">
-        <i class="iconfont icon-rss"></i>
+        <i class="iconfont icon-rss"></i>{' '}
         <span>RSS</span>
-      </Link>
+      </Link>{' '}
       <Link href="/sitemap-index.xml">
-        <i class="iconfont icon-map"></i>
+        <i class="iconfont icon-map"></i>{' '}
         <span>Site Map</span>
       </Link>
     </div>
