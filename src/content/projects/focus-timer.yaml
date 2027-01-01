@@ -1,6 +1,7 @@
 title: Focus Timer
 description: A simple timer to help you focus on tasks.
 image: /focus-timer.png
+imageAlt: Focus Timer at 00:00 with a play button to start a work session
 demo: https://focustimer.replit.app
 link: https://focustimer.replit.app
 highlighted: false

@@ -1,4 +1,4 @@
 ---
 title: Projects 
-description: A collection of projects i've worked on in order of importance
+description: Explore software projects I've built, including Mentarie, a conversational English tutor, and Read Later, a tool for saving links.
 ---

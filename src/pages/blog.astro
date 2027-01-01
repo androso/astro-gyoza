@@ -7,13 +7,16 @@ import { getOldestPosts } from '@/utils/content'
 const oldestPosts = await getOldestPosts()
 ---
 
-<PageLayout title="Blog">
+<PageLayout
+  title="Blog"
+  description="Essays by Anibal Andrade on building a software engineering career, following curiosity, and making time for life outside work."
+>
   <div class="max-w-[800px] mx-auto px-4 py-16">
     <header class="space-y-4 mb-8">
       <h1 class="text-4xl font-bold">
         <Highlight>Blog</Highlight>
       </h1>
-      <p>{oldestPosts.length} articles in total.</p>
+      <p>{oldestPosts.length} {oldestPosts.length === 1 ? 'article' : 'articles'} in total.</p>
       <hr class="w-[100px] border-zinc-200 dark:border-zinc-700" />
     </header>
     <Timeline posts={oldestPosts} />

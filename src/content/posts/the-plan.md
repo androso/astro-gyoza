@@ -1,6 +1,7 @@
 ---
 title: The Plan 
 date: 2025-09-06
+summary: "My five-step plan to build a software engineering career before graduation: start locally, study AI and infrastructure, and ship projects people use."
 category: Life
 comments: false
 ---
