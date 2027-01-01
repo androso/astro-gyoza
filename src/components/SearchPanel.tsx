@@ -3,21 +3,24 @@ import { useEffect, useState } from 'react'
 import searchStylesUrl from '@docsearch/css/dist/style.css?url'
 import { searchPanelOpenAtom } from '@/store/searchPanel'
 
-let searchStyles: Promise<void> | undefined
+let searchStyles: { link: HTMLLinkElement; ready: Promise<void> } | undefined
 
 function loadSearchStyles() {
-  return searchStyles ??= new Promise<void>((resolve, reject) => {
-    const link = document.createElement('link')
-    link.rel = 'stylesheet'
-    link.href = searchStylesUrl
+  if (searchStyles?.link.parentNode === document.head) return searchStyles.ready
+
+  const link = document.createElement('link')
+  link.rel = 'stylesheet'
+  link.href = searchStylesUrl
+  const ready = new Promise<void>((resolve, reject) => {
     link.onload = () => resolve()
     link.onerror = () => {
       link.remove()
-      searchStyles = undefined
       reject(new Error('Search stylesheet could not load'))
     }
-    document.head.append(link)
   })
+  searchStyles = { link, ready }
+  document.head.append(link)
+  return ready
 }
 
 export function SearchPanel() {
