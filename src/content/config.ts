@@ -22,6 +22,7 @@ const projectsCollection = defineCollection({
     title: z.string(),
     description: z.string(),
     image: z.string().optional(),
+    imageAlt: z.string().optional(),
     video: z.string().optional(),
     link: z.string().url(),
     demo: z.string().url().optional(),
