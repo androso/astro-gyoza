@@ -1,4 +1,5 @@
-import { useAtomValue } from 'jotai'
+import { createStore, useStore, type Atom } from 'jotai'
+import { useCallback, useSyncExternalStore } from 'react'
 import {
   pathNameAtom,
   metaTitleAtom,
@@ -11,9 +12,21 @@ import { isMobileAtom } from '@/store/viewport'
 import { floor } from 'lodash-es'
 
 const threshold = 50
+const headerServerStore = createStore()
+
+function useHeaderAtomValue<Value>(atom: Atom<Value>) {
+  const store = useStore()
+  const subscribe = useCallback((listener: () => void) => store.sub(atom, listener), [store, atom])
+
+  return useSyncExternalStore(
+    subscribe,
+    () => store.get(atom),
+    () => headerServerStore.get(atom),
+  )
+}
 
 export function useHeaderBgOpacity() {
-  const scrollY = useAtomValue(pageScrollLocationAtom)
+  const scrollY = useHeaderAtomValue(pageScrollLocationAtom)
   if (scrollY >= threshold) {
     return 1
   } else {
@@ -22,29 +35,29 @@ export function useHeaderBgOpacity() {
 }
 
 export function useHasMetaInfo() {
-  return useAtomValue(hasMetaInfoAtom)
+  return useHeaderAtomValue(hasMetaInfoAtom)
 }
 
 export function useShouldHeaderMenuBgShow() {
-  const scrollY = useAtomValue(pageScrollLocationAtom)
+  const scrollY = useHeaderAtomValue(pageScrollLocationAtom)
   return scrollY < threshold
 }
 
 export function useIsMobile() {
-  return useAtomValue(isMobileAtom)
+  return useHeaderAtomValue(isMobileAtom)
 }
 
 export function useShouldHeaderMetaShow() {
   const hasMetaInfo = useHasMetaInfo()
-  const scrollY = useAtomValue(pageScrollLocationAtom)
+  const scrollY = useHeaderAtomValue(pageScrollLocationAtom)
 
   return hasMetaInfo && scrollY >= threshold
 }
 
 export function useHeaderMetaInfo() {
-  const title = useAtomValue(metaTitleAtom)
-  const description = useAtomValue(metaDescriptionAtom)
-  const slug = useAtomValue(metaSlugAtom)
+  const title = useHeaderAtomValue(metaTitleAtom)
+  const description = useHeaderAtomValue(metaDescriptionAtom)
+  const slug = useHeaderAtomValue(metaSlugAtom)
 
   return {
     title,
@@ -54,12 +67,12 @@ export function useHeaderMetaInfo() {
 }
 
 export function usePathName() {
-  return useAtomValue(pathNameAtom)
+  return useHeaderAtomValue(pathNameAtom)
 }
 
 export function useShouldAccessibleMenuShow() {
-  const scrollY = useAtomValue(pageScrollLocationAtom)
-  const scrollDirection = useAtomValue(pageScrollDirectionAtom)
+  const scrollY = useHeaderAtomValue(pageScrollLocationAtom)
+  const scrollDirection = useHeaderAtomValue(pageScrollDirectionAtom)
   const hasMetaInfo = useHasMetaInfo()
 
   return hasMetaInfo && scrollY >= 400 && scrollDirection === 'up'

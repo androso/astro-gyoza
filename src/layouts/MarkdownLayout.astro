@@ -6,20 +6,19 @@ import { Header } from '@/components/header/Header'
 import { SearchPanel } from '@/components/SearchPanel'
 import { BackToTopFAB } from '@/components/BackToTopFAB'
 import { Provider } from '@/components/provider/Provider'
+import type { SeoProps } from '@/utils/seo'
 
-interface Props {
+interface Props extends SeoProps {
   title: string
-  description?: string
-  image?: string
   mdTitle: string
   mdDescription: string
   mdSlug: string
 }
 
-const { title, description, image, mdTitle, mdDescription, mdSlug } = Astro.props
+const { mdTitle, mdDescription, mdSlug, ...seo } = Astro.props
 ---
 
-<Layout title={title} description={description} image={image}>
+<Layout {...seo}>
   <Provider
     pathName={Astro.url.pathname}
     title={mdTitle}
@@ -29,7 +28,7 @@ const { title, description, image, mdTitle, mdDescription, mdSlug } = Astro.prop
     transition:persist
   />
 
-  <Header client:only="react" />
+  <Header client:load />
   <main class="relative z-1 pt-16 min-h-main bg-base">
     <HeadGadient />
     <slot />

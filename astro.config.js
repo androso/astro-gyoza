@@ -11,10 +11,28 @@ import sitemap from '@astrojs/sitemap'
 import { rehypeHeadingIds, unified } from '@astrojs/markdown-remark'
 import { site } from './src/config.json'
 
+let hasPublicTags = false
+
 // https://astro.build/config
 export default defineConfig({
   site: site.url,
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    {
+      name: 'public-tag-routes',
+      hooks: {
+        'astro:build:done': ({ pages }) => {
+          hasPublicTags = pages.some(({ pathname }) => /^\/?tags\/.+/.test(pathname))
+        },
+      },
+    },
+    sitemap({
+      filter: (page) => {
+        const { pathname } = new URL(page)
+        return pathname !== '/ai/' && (pathname !== '/tags/' || hasPublicTags)
+      },
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

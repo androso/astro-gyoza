@@ -5,14 +5,16 @@ import { Flashlight } from '@/components/Flashlight'
 
 <Layout title="404">
   <div class="max-w-[800px] mx-auto py-16 px-4 md:px-8">
-    <h1 class="text-[4rem] md:text-[9rem] leading-tight font-bold">Not Found</h1>
-    <p class="text-3xl mb-24 text-gray-800/90 dark:text-gray-200/90">
+    <h1 class="text-[4rem] md:text-[6rem] leading-tight font-bold">Page not found</h1>
+    <p class="text-3xl mb-12 text-gray-800/90 dark:text-gray-200/90">
       Sorry, this link is broken. Something might have been deleted or moved, there's nothing to see here.
     </p>
-    <a class="text-accent text-xl md:text-2xl inline-flex" href="/"
-      ><i class="iconfont icon-arrow-left-up"></i>
-      <span class="ml-2">Go back to the homepage</span></a
-    >
+    <nav aria-label="Helpful links" class="flex flex-wrap gap-6 text-accent text-xl md:text-2xl">
+      <a class="hover:underline" href="/">Home</a>
+      <a class="hover:underline" href="/blog/">Blog</a>
+      <a class="hover:underline" href="/projects/">Projects</a>
+      <a class="hover:underline" href="/books/">Books</a>
+    </nav>
   </div>
   <Flashlight client:only="react" />
 </Layout>

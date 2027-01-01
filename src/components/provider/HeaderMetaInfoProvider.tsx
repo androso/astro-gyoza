@@ -19,12 +19,7 @@ export function HeaderMetaInfoProvider({
   const setSlug = useSetAtom(metaSlugAtom)
 
   useEffect(() => {
-    // 去掉 pathName 结尾的 '/'
-    if (pathName !== '/') {
-      setPathName(pathName.replace(/\/$/, ''))
-    } else {
-      setPathName(pathName)
-    }
+    setPathName(pathName.replace(/\/?$/, '/'))
     setTitle(title)
     setDescription(description)
     setSlug(slug)
