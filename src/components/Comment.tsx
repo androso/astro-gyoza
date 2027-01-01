@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { init } from '@waline/client'
 import { waline } from '@/config.json'
-import '@waline/client/style'
+import '@waline/client/waline.css'
 // TODO: Use custom comment system
 export function Comment() {
   const ref = useRef<HTMLDivElement>(null)

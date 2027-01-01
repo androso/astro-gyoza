@@ -41,5 +41,6 @@ avatar: ${avatar}
 `;
 
 const fullPath = getFriendFullPath(fileName);
+fs.mkdirSync(path.dirname(fullPath), { recursive: true });
 fs.writeFileSync(fullPath, content);
 console.log(`${fullPath} 创建成功`);

@@ -2,7 +2,7 @@ import { useAtom } from 'jotai'
 import { searchPanelOpenAtom } from '@/store/searchPanel'
 import appConfig from '@/config.json'
 import { DocSearchModal, useDocSearchKeyboardEvents } from '@docsearch/react'
-import '@docsearch/css'
+import '@docsearch/css/dist/style.css'
 import { RootPortal } from './RootPortal'
 
 export function SearchPanel() {
@@ -19,6 +19,8 @@ export function SearchPanel() {
     isOpen,
     onOpen,
     onClose,
+    isAskAiActive: false,
+    onAskAiToggle: () => {},
   })
 
   return (
@@ -27,7 +29,7 @@ export function SearchPanel() {
         <DocSearchModal
           appId={appConfig.docSearch.appId}
           apiKey={appConfig.docSearch.apiKey}
-          indexName={appConfig.docSearch.indexName}
+          indices={[appConfig.docSearch.indexName]}
           initialScrollY={window.scrollY}
           onClose={onClose}
         />

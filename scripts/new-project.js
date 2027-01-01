@@ -56,6 +56,7 @@ description: ${description}
 link: ${link}
 ${mediaType}: ${mediaPath}
 highlighted: ${highlighted}
+dateAdded: ${new Date().toISOString().slice(0, 10)}
 `;
 
 const fullPath = getProjectFullPath(fileName);
