@@ -16,7 +16,6 @@ let hasPublicTags = false
 // https://astro.build/config
 export default defineConfig({
   site: site.url,
-  trailingSlash: 'always',
   integrations: [
     tailwind(),
     react(),
