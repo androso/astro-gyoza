@@ -1,4 +1,4 @@
-modules = ["nodejs-20", "web", "nix"]
+modules = ["nodejs-22", "web", "nix"]
 hidden = [".config", "package-lock.json"]
 run = "npm run dev"
 
