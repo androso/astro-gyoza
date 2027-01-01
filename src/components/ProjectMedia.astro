@@ -59,17 +59,19 @@ const widths = image && Array.from(new Set([320, 480, 640, 800, 1024].map(width 
 <script>
   class ProjectVideoControls extends HTMLElement {
     connectedCallback() {
-      const video = this.parentElement?.querySelector<HTMLVideoElement>('video[data-project-video]')
       const button = this.querySelector('button')
-      const action = this.querySelector('[data-video-action]')
-      const status = this.querySelector('[role="status"]')
-      const src = video?.dataset.projectVideo
-      if (!video || !button || !action || !status || !src) return
+      if (!button) return
 
       button.hidden = false
-      video.onplay = () => { action.textContent = 'Pause preview' }
-      video.onpause = () => { action.textContent = 'Play preview' }
       button.onclick = async () => {
+        const video = this.parentElement?.querySelector<HTMLVideoElement>('video[data-project-video]')
+        const action = this.querySelector('[data-video-action]')
+        const status = this.querySelector('[role="status"]')
+        const src = video?.dataset.projectVideo
+        if (!video || !action || !status || !src) return
+
+        video.onplay = () => { action.textContent = 'Pause preview' }
+        video.onpause = () => { action.textContent = 'Play preview' }
         if (!video.paused) {
           video.pause()
           return
