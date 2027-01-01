@@ -14,17 +14,17 @@ const copyDate = sinceYear === thisYear ? thisYear : `${sinceYear} - ${thisYear}
 >
   <div class="text-center space-y-2">
     <div>
-      Powered by
+      Powered by{' '}
       <Link href="https://astro.build/">Astro</Link>
     </div>
     <div class="space-x-1">
-      <span>&copy;{copyDate} <Link href="/">{author.name}</Link>.</span>
+      <span>&copy;{copyDate} <Link href="/">{author.name}</Link>.</span>{' '}
       <Link href="/rss.xml">
-        <i class="iconfont icon-rss"></i>
+        <i class="iconfont icon-rss"></i>{' '}
         <span>RSS</span>
-      </Link>
+      </Link>{' '}
       <Link href="/sitemap-index.xml">
-        <i class="iconfont icon-map"></i>
+        <i class="iconfont icon-map"></i>{' '}
         <span>Site Map</span>
       </Link>
     </div>
